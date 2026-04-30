@@ -1,0 +1,22 @@
+body {
+    font-family: Arial;
+}
+/* Update this specific part in your HTML */
+.book-img {
+    height: 250px; 
+    width: 100%;
+    object-fit: contain; /* Changed to contain to prevent blurry stretching */
+    background-color: #ffffff; /* Adds a clean background behind the photo */
+    
+    /* --- NEW BORDER SETTINGS --- */
+    border: 6px solid #dee2e6; /* Thick light-grey border */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 5px; /* Adds space between the photo and the border */
+}
+
+/* Optional: If you want the border to change color when you hover */
+.book-card:hover .book-img {
+    border-color: #4834d4; /* Changes border to purple on hover */
+    transition: 0.3s;
+}

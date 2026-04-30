@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Dheeraj Books</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Signature Royal Purple Gradient */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* Glassmorphism Login Card */
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: none;
+            overflow: hidden;
+        }
+
+        /* Card Header Gradient */
+        .card-header-purple {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            padding: 40px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .form-control {
+            border: 2px solid #f1f2f6;
+            padding: 12px 15px;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+            border-left: none;
+        }
+
+        .form-control:focus {
+            border-color: #4834d4;
+            box-shadow: none;
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            border: 2px solid #f1f2f6;
+            border-right: none;
+            color: #4834d4;
+            border-radius: 12px 0 0 12px;
+            padding-left: 20px;
+            padding-right: 15px;
+        }
+
+        /* Focused state for the whole input group */
+        .input-group:focus-within .input-group-text,
+        .input-group:focus-within .form-control {
+            border-color: #4834d4;
+        }
+
+        .btn-login {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 52, 212, 0.4);
+            color: white;
+        }
+
+        .register-link {
+            color: #4834d4;
+            transition: 0.3s;
+        }
+
+        .register-link:hover {
+            color: #341f97;
+            text-decoration: underline !important;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card login-card shadow">
+        <div class="card-header-purple">
+            <div class="icon-circle shadow-sm">
+                <i class="fas fa-book-open fa-2x"></i>
+            </div>
+            <h2 class="fw-bold mb-1">Welcome Back</h2>
+            <p class="mb-0 opacity-75 small">Dheeraj Books Admin & User Login</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            <form method="post">
+                {% csrf_token %}
+                
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-danger py-2 small text-center rounded-pill border-0 shadow-sm mb-4">
+                        <i class="fas fa-exclamation-circle me-2"></i> {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-dark">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input name="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-dark">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input name="password" type="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100 shadow mb-4">
+                    Login <i class="fas fa-sign-in-alt ms-2"></i>
+                </button>
+            </form>
+
+            <div class="text-center">
+                <span class="small text-muted">Don't have an account?</span>
+                <a href="/register/" class="register-link fw-bold text-decoration-none small ms-1">
+                    Register here <i class="fas fa-user-plus ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
